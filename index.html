@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字帖工坊 · 离线字帖生成器</title>
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/sheet.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <span class="brand-mark">帖</span>
+      <span class="brand-text">
+        <b>字帖工坊</b>
+        <i>离线字帖 · 硬笔与软笔临摹</i>
+      </span>
+    </div>
+    <div class="side-search" id="search-box">
+      <span class="search-field">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.6" cy="6.6" r="4.4"/><path d="M9.9 9.9 14 14"/></svg>
+        <input id="search-input" type="text" placeholder="搜内容：三字经 / 咏鹅" autocomplete="off" spellcheck="false">
+        <kbd id="search-kbd">⌘K</kbd>
+      </span>
+      <div class="search-pop" id="search-pop" hidden></div>
+    </div>
+    <nav id="nav" class="nav"></nav>
+    <div class="side-foot">
+      <button class="btn ghost" id="btn-fonts">字体管理</button>
+      <button class="btn ghost" id="btn-presets">我的方案</button>
+      <p class="tip">所有页面在本地生成，无需联网。</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-text">
+        <h1 id="mod-title">汉字字帖</h1>
+        <p id="mod-desc"></p>
+      </div>
+      <div class="topbar-actions">
+        <span class="page-info" id="page-info"></span>
+        <button class="btn" id="btn-reset">恢复默认</button>
+        <label class="chk embed-chk" title="勾选后把字体一并打包，换台电脑也能印出同样字形；不勾选文件小很多，但依赖对方电脑装有同款字体">
+          <input type="checkbox" id="embed-font" checked>导出嵌入字体
+        </label>
+        <button class="btn" id="btn-svg">导出 SVG</button>
+        <button class="btn" id="btn-png">导出 PNG</button>
+        <button class="btn" id="btn-html">导出离线网页</button>
+        <button class="btn primary" id="btn-print">打印 / 存 PDF</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="controls" id="controls"></section>
+      <section class="viewer">
+        <div class="viewer-bar">
+          <span>缩放</span>
+          <input type="range" id="zoom" min="40" max="140" value="86">
+          <label class="chk"><input type="checkbox" id="show-guide">格线预览加深</label>
+        </div>
+        <div class="viewer-body" id="sheet"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal-mask" id="modal-mask" hidden>
+  <div class="modal" id="modal"></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/js/core/util.js"></script>
+<script src="assets/js/core/native.js"></script>
+<script src="assets/js/core/svg.js"></script>
+<script src="assets/js/core/engine.js"></script>
+<script src="assets/js/core/fonts.js"></script>
+<script src="assets/js/core/store.js"></script>
+<script src="assets/js/core/export.js"></script>
+<script src="assets/js/data/charlib.js"></script>
+<script src="assets/js/data/phone.js"></script>
+<script src="assets/js/data/strokes.js"></script>
+<script src="assets/js/data/patterns.js"></script>
+<script src="assets/js/data/rubbings.js"></script>
+<script src="assets/js/data/english.js"></script>
+<script src="assets/js/modules/hanzi.js"></script>
+<script src="assets/js/modules/pinyin.js"></script>
+<script src="assets/js/modules/english.js"></script>
+<script src="assets/js/modules/pencontrol.js"></script>
+<script src="assets/js/modules/brush.js"></script>
+<script src="assets/js/modules/brushimg.js"></script>
+<script src="assets/js/core/search.js"></script>
+<script src="assets/js/core/ui.js"></script>
+<script src="assets/js/core/app.js"></script>
+</body>
+</html>

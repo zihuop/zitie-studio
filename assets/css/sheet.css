@@ -1,0 +1,7 @@
+/* 预览与打印时的工作表尺寸控制（SVG 内部已带 mm 尺寸） */
+.sheet-page{width:auto}
+.sheet-page svg{width:100%;height:auto}
+.viewer-body[data-zoom] .sheet-page{width:calc(var(--zw,86) * 2.1mm)}
+.sheet-page{--zw:86}
+
+@page{size:A4;margin:0}

@@ -1,0 +1,19 @@
+{
+  "name": "zitie-studio-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "字帖工坊桌面版（Tauri 2 外壳，前端仍是无构建的原站）",
+  "scripts": {
+    "bundle": "node scripts/bundle-web.js",
+    "tauri": "tauri",
+    "dev": "node scripts/bundle-web.js && tauri dev",
+    "build": "tauri build",
+    "build:mac": "tauri build --bundles app,dmg",
+    "build:win": "tauri build --bundles nsis",
+    "build:win-msi": "tauri build --bundles msi",
+    "build:win-cross": "tauri build --bundles nsis --target x86_64-pc-windows-msvc --runner cargo-xwin"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

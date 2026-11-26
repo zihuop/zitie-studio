@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ZiTieStudio",
+  "version": "1.0.0",
+  "identifier": "studio.zitie.desktop",
+  "build": {
+    "frontendDist": "../dist",
+    "beforeBuildCommand": "node scripts/bundle-web.js"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "字帖工坊 · 离线字帖生成器",
+        "width": 1440,
+        "height": 940,
+        "minWidth": 1080,
+        "minHeight": 700,
+        "center": true,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "Education",
+    "shortDescription": "离线字帖生成器",
+    "longDescription": "本机运行的硬笔/软笔字帖生成器，14 类字帖，支持打印、存 PDF 与导出离线网页。",
+    "copyright": "内置字体均为 SIL Open Font License 1.1",
+    "publisher": "local",
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "languages": ["SimpChinese", "English"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

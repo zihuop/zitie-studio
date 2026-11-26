@@ -1,0 +1,16 @@
+# 构建产物与依赖缓存 —— 全部可由命令重建，不进仓库
+node_modules/
+dist/
+target/
+gen/
+
+# 桌面版打包出来的安装包 / 应用
+*.dmg
+*.app/
+*.exe
+*.msi
+
+# 本机杂项
+.DS_Store
+*.log
+Thumbs.db

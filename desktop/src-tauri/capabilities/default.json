@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "主窗口只需要调用应用自己的 export_pdf 命令，无需额外系统权限",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
