@@ -14,3 +14,8 @@ gen/
 .DS_Store
 *.log
 Thumbs.db
+
+# 本地产物与临时目录
+.screenshots/
+.trae/
+*.bak
